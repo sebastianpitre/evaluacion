@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evaluación Word Avanzado - Formato Excel</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 20px;
+            background-color: #f8f9fa;
+        }
+        
+        .excel-container {
+            background: white;
+            border: 1px solid #d0d7de;
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(16,22,26,.1);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .excel-header {
+            background: linear-gradient(90deg, #4472C4 0%, #5B9BD5 100%);
+            color: white;
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .excel-header::before {
+            content: "📝";
+            font-size: 18px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            font-family: Calibri, sans-serif;
+        }
+        
+        th {
+            background: #E7E6E6;
+            border: 1px solid #A6A6A6;
+            padding: 8px 6px;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            position: sticky;
+            top: 0;
+        }
+        
+        td {
+            border: 1px solid #D1D1D1;
+            padding: 6px;
+            vertical-align: middle;
+            background: white;
+        }
+        
+        tr:nth-child(even) td {
+            background: #F9F9F9;
+        }
+        
+        .col-num {
+            width: 40px;
+            text-align: center;
+            font-weight: 600;
+            background: #E7E6E6 !important;
+        }
+        
+        .col-pregunta {
+            width: 30%;
+            font-size: 13px;
+        }
+        
+        .col-imagen {
+            width: 45%;
+            text-align: center;
+            font-size: 11px;
+            color: #666;
+            font-style: italic;
+        }
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .col-respuesta {
+            width: 20%;
+        }
+        
+        .col-correcta {
+            width: 15%;
+            text-align: center;
+            font-weight: 600;
+            color: #2E8B57;
+            display: none;
+        }
+        
+        select {
+            width: 100%;
+            padding: 4px;
+            border: 1px solid #B4B4B4;
+            font-size: 13px;
+            font-family: Calibri;
+            background: white;
+        }
+        
+        select:focus {
+            border-color: #4472C4;
+            outline: none;
+        }
+        
+        .resultado-row {
+            background: #F2F2F2 !important;
+            font-weight: 600;
+        }
+        
+        .resultado-row td {
+            background: #F2F2F2 !important;
+            border-top: 2px solid #4472C4;
+            padding: 10px;
+        }
+        
+        .resultado-text {
+            text-align: right;
+            font-size: 14px;
+        }
+        
+        .calificacion {
+            text-align: center;
+            font-size: 16px;
+            color: #DC3545;
+        }
+        
+        .btn-finalizar {
+            display: block;
+            margin: 20px auto;
+            padding: 12px 20px;
+            background: linear-gradient(90deg, #28a745, #218838);
+            color: white;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .btn-finalizar:hover {
+            background: linear-gradient(90deg, #218838, #1e7e34);
+        }
+
+        .resultado-final {
+            text-align: center;
+            margin: 20px auto;
+            padding: 20px;
+            background: #e9f7ef;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            color: #155724;
+            display: none;
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="excel-container">
+        <div class="excel-header">
+            Evaluación Word Avanzado
+        </div>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Pregunta</th>
+                    <th>Imagen (descripción para profesor)</th>
+                    <th>Respuesta</th>
+                    <th style="display: none;">Correcta</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="col-num">1</td>
+                    <td class="col-pregunta">¿Cuál es el efecto visual que se aprecia en el texto de la imagen?</td>
+                    <td class="col-imagen"><img src="img/sombra.jpg" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="sombra">Sombra</option>
+                            <option value="versales">Versales</option>
+                            <option value="escala">Escala</option>
+                            <option value="espaciado">Espaciado</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Sombra</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">2</td>
+                    <td class="col-pregunta">¿Qué tipo de formateo se muestra en el texto seleccionado?</td>
+                    <td class="col-imagen"><img src="img/versales.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="mayusculas">Mayúsculas</option>
+                            <option value="versales">Versales</option>
+                            <option value="minusculas">Minúsculas</option>
+                            <option value="capitalizar">Capitalizar</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Versales</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">3</td>
+                    <td class="col-pregunta">¿Qué configuración de espaciado se aplicó al texto mostrado?</td>
+                    <td class="col-imagen"><img src="img/espaciado.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="normal">Normal</option>
+                            <option value="expandido">Expandido</option>
+                            <option value="comprimido">Comprimido</option>
+                            <option value="kerning">Kerning</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Expandido</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">4</td>
+                    <td class="col-pregunta">Según la imagen, ¿qué tipo de sangría está aplicada al párrafo?</td>
+                    <td class="col-imagen"><img src="img/francesa.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="primera">Primera línea</option>
+                            <option value="francesa">Francesa</option>
+                            <option value="izquierda">Izquierda</option>
+                            <option value="derecha">Derecha</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Francesa</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">5</td>
+                    <td class="col-pregunta">¿Qué interlineado se observa aplicado en el texto?</td>
+                    
+                    <td class="col-imagen"><img src="img/doble.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="sencillo">Sencillo</option>
+                            <option value="1.5">1.5</option>
+                            <option value="doble">Doble</option>
+                            <option value="multiple">Múltiple</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Doble</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">6</td>
+                    <td class="col-pregunta">¿Qué tipo de alineación de tabulación se utilizó para los precios?</td>
+                    <td class="col-imagen"><img src="img/tabulacion.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="izquierda">Izquierda</option>
+                            <option value="derecha">Derecha</option>
+                            <option value="centrada">Centrada</option>
+                            <option value="decimal">Decimal</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Derecha</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">7</td>
+                    <td class="col-pregunta">¿Qué escala horizontal se aplicó al texto de la imagen?</td>
+                    <td class="col-imagen"><img src="img/escala.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="50%">50%</option>
+                            <option value="100%">100%</option>
+                            <option value="200%">200%</option>
+                            <option value="300%">300%</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">200%</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">8</td>
+                    <td class="col-pregunta">¿En qué pestaña se encuentra la opción para insertar elementos divisorios?</td>
+                    
+                    <td class="col-imagen"><img src="img/insertar.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="inicio">Inicio</option>
+                            <option value="insertar">Insertar</option>
+                            <option value="diseño">Diseño</option>
+                            <option value="vista">Vista</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Insertar</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">9</td>
+                    <td class="col-pregunta">¿Cuál es el cuadro de diálogo mostrado en la imagen?</td>
+                    <td class="col-imagen"><img src="img/fuente.png" width="300px" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="parrafo">Párrafo</option>
+                            <option value="fuente">Fuente</option>
+                            <option value="tabulaciones">Tabulaciones</option>
+                            <option value="columnas">Columnas</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Fuente</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">10</td>
+                    <td class="col-pregunta">¿En qué pestaña del cuadro de fuente se encuentran las opciones mostradas?</td>
+                    <td class="col-imagen"><img src="img/cuadro.png" width="300px" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="fuente">Fuente</option>
+                            <option value="avanzado">Avanzado</option>
+                            <option value="efectos">Efectos</option>
+                            <option value="animacion">Animación</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Avanzado</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">11</td>
+                    <td class="col-pregunta">¿Dónde se encuentra la opción para crear y gestionar macros?</td>
+                    <td class="col-imagen"><img src="img/macro2.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="inicio">Inicio</option>
+                            <option value="insertar">Insertar</option>
+                            <option value="vista">Vista</option>
+                            <option value="desarrollador">Desarrollador</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Desarrollador</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">12</td>
+                    <td class="col-pregunta">¿Qué tipo de relleno se configuró en las tabulaciones mostradas?</td>
+                    <td class="col-imagen"><img src="img/puntos.png" width="300px" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="ninguno">Ninguno</option>
+                            <option value="puntos">Puntos</option>
+                            <option value="guiones">Guiones</option>
+                            <option value="linea">Línea continua</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Puntos</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">13</td>
+                    <td class="col-pregunta">¿Qué configuración de espaciado se muestra en la imagen?</td>
+                    <td class="col-imagen"><img src="img/anterior.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="anterior-0">Anterior: 0 pt</option>
+                            <option value="anterior-12">Anterior: 12 pt</option>
+                            <option value="posterior-12">Posterior: 12 pt</option>
+                            <option value="interlineado">Interlineado</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Anterior: 12 pt</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">14</td>
+                    <td class="col-pregunta">¿Qué herramienta de visualización está activa en la imagen?</td>
+                    <td class="col-imagen"><img src="img/regla.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="cuadricula">Cuadrícula</option>
+                            <option value="regla">Regla</option>
+                            <option value="panel-navegacion">Panel navegación</option>
+                            <option value="mapa-documento">Mapa documento</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Regla</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">15</td>
+                    <td class="col-pregunta">¿Cuál es el atajo de teclado utilizado para el formato mostrado?</td>
+                    <td class="col-imagen"><img src="img/negrilla.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="ctrl-b">Ctrl+B</option>
+                            <option value="ctrl-N">Ctrl+N</option>
+                            <option value="ctrl-shift-a">Ctrl+Shift+A</option>
+                            <option value="ctrl-u">Ctrl+U</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Ctrl+N</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">16</td>
+                    <td class="col-pregunta">¿Qué comando se usa para activar/desactivar la grabación de macros?</td>
+                    <td class="col-imagen"><img src="img/macro.png" alt=""></td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="ver-macros">Ver macros</option>
+                            <option value="grabar-macro">Grabar macro</option>
+                            <option value="ejecutar-macro">Ejecutar macro</option>
+                            <option value="editar-macro">Editar macro</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Grabar macro</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">17</td>
+                    <td class="col-pregunta">¿Qué tipo de sangría mueve únicamente la primera línea hacia adentro?</td>
+                    <td class="col-imagen">
+                        <img src="img/primeralinea.png" alt="">
+                    </td>
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="primera-linea">Primera línea</option>
+                            <option value="francesa">Francesa</option>
+                            <option value="izquierda">Izquierda</option>
+                            <option value="derecha">Derecha</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Primera línea</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">18</td>
+                    <td class="col-pregunta">¿En qué pestaña se encuentran las opciones de espaciado entre párrafos?</td>
+                    <td class="col-imagen"><img src="img/diseño.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="inicio">Inicio</option>
+                            <option value="insertar">Insertar</option>
+                            <option value="diseño">Diseño</option>
+                            <option value="vista">Vista</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Diseño</td>
+                </tr>
+                
+                <tr>
+                    <td class="col-num">19</td>
+                    <td class="col-pregunta">¿Qué configuración permite alinear números por la coma decimal?</td>
+                    <td class="col-imagen"><img src="img/decimal.png" alt=""></td>
+
+                    <td class="col-respuesta">
+                        <select>
+                            <option value="">-- Seleccionar --</option>
+                            <option value="izquierda">Izquierda</option>
+                            <option value="derecha">Derecha</option>
+                            <option value="centrada">Centrada</option>
+                            <option value="decimal">Decimal</option>
+                        </select>
+                    </td>
+                    <td class="col-correcta">Decimal</td>
+                </tr>
+
+                <tr class="resultado-row">
+                    <td colspan="5" style="text-align:center;">
+                        <button class="btn-finalizar" onclick="finalizarEvaluacion()">Finalizar Evaluación</button>
+                        <div id="resultadoFinal" class="resultado-final"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <script>
+        const respuestasCorrectas = {
+            1: 'sombra', 2: 'versales', 3: 'expandido', 4: 'francesa', 5: 'doble',
+            6: 'derecha', 7: '200%', 8: 'insertar', 9: 'fuente', 10: 'avanzado',
+            11: 'desarrollador', 12: 'puntos', 13: 'anterior-12', 14: 'regla', 15: 'ctrl-N',
+            16: 'grabar-macro', 17: 'primera-linea', 18: 'diseño', 19: 'decimal'
+        };
+
+        const totalPreguntas = 19;
+
+        // Guardar en localStorage cada vez que cambie un select
+        document.addEventListener('change', function(e) {
+            if (e.target.tagName === 'SELECT') {
+                const rowIndex = [...document.querySelectorAll("tbody tr")].indexOf(e.target.closest("tr")) + 1;
+                localStorage.setItem(`respuesta_${rowIndex}`, e.target.value);
+            }
+        });
+
+        // Restaurar selecciones guardadas y ocultar botón si ya finalizó
+        window.addEventListener('DOMContentLoaded', () => {
+            for (let i = 1; i <= totalPreguntas; i++) {
+                const select = document.querySelector(`tbody tr:nth-child(${i}) select`);
+                if (select) {
+                    const saved = localStorage.getItem(`respuesta_${i}`);
+                    if (saved) select.value = saved;
+                }
+            }
+
+            // Ocultar botón si ya se finalizó
+            if (localStorage.getItem("evaluacion_finalizada") === "true") {
+                const btn = document.querySelector(".btn-finalizar");
+                if (btn) btn.remove();
+                document.getElementById("resultadoFinal").style.display = "block";
+                document.getElementById("resultadoFinal").innerHTML = localStorage.getItem("resultado_texto") || "";
+            }
+        });
+
+        // Calcular al presionar "Finalizar"
+        function finalizarEvaluacion() {
+            let correctas = 0;
+            for (let i = 1; i <= totalPreguntas; i++) {
+                const select = document.querySelector(`tbody tr:nth-child(${i}) select`);
+                if (select && select.value === respuestasCorrectas[i]) {
+                    correctas++;
+                }
+            }
+            const nota = (correctas / totalPreguntas * 5).toFixed(2);
+            const resultadoDiv = document.getElementById("resultadoFinal");
+            const texto = `✅ Has acertado <b>${correctas}/${totalPreguntas}</b> preguntas.<br>📊 Tu calificación es <b>${nota}/5.0</b>`;
+            
+            resultadoDiv.innerHTML = texto;
+            resultadoDiv.style.display = "block";
+
+            // Guardar estado en localStorage
+            localStorage.setItem("evaluacion_finalizada", "true");
+            localStorage.setItem("resultado_texto", texto);
+
+            // Quitar botón
+            const btn = document.querySelector(".btn-finalizar");
+            if (btn) btn.remove();
+        }
+    </script>
+
+</body>
+</html>
